@@ -1,13 +1,13 @@
-    inv_vals = data.get("inventory_vals", [None] * 12)
-    if any(v is not None for v in inv_vals):
-        for row in tbody_rows:
-            if hasattr(row, 'children') and isinstance(row.children, list):
-                first_cell = row.children[0]
-                if hasattr(first_cell, 'children') and first_cell.children == "Other":
-                    first_cell.rowSpan = (first_cell.rowSpan or 1) + 1
-                    break
-        tbody_rows.append(html.Tr([
-            html.Td("Inventory", className="sum-driver-label"),
-            *build_data_cells(inv_vals, data.get("totals_inventory", {}), max_pos, max_neg_mag, is_driver=True, decimals=2)
-        ], className="sum-row-group-bottom"))
-    plan_lbl = data.get("label_plan") or data.get("label_gts") or ...
+    # Inventory: sum of inventory-category BBs (plan year) - (base year)
+    _COC_INV_BBS = ["Distribution", "Innovation", "Trade", "Club", "Other"]
+    inv_plan_m = [0.0] * 12
+    inv_base_m = [0.0] * 12
+    for bb in _COC_INV_BBS:
+        p_v = drivers.get(bb, [None] * 12)
+        b_v = base_year_drivers.get(bb, [None] * 12)
+        for i in range(12):
+            if p_v[i] is not None:
+                inv_plan_m[i] += p_v[i]
+            if b_v[i] is not None:
+                inv_base_m[i] += b_v[i]
+    coc_inventory_vals = [round(inv_plan_m[i] - inv_base_m[i], 4) for i in range(12)]
