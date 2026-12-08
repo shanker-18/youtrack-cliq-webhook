@@ -1,12 +1,16 @@
-    inv_vals = data.get("coc_inventory_vals", [None] * 12)
-    if any(v is not None for v in inv_vals):
-        for row in tbody_rows:
-            if hasattr(row, 'children') and isinstance(row.children, list):
-                first_cell = row.children[0]
-                if hasattr(first_cell, 'children') and first_cell.children == "Other":
-                    first_cell.rowSpan = (first_cell.rowSpan or 1) + 1
-                    break
-        tbody_rows.append(html.Tr([
-            html.Td("Inventory", className="sum-driver-label"),
-            *build_coc_data_cells(inv_vals, data.get("totals_coc_inventory", {}), max_pos, max_neg_mag, is_driver=True, decimals=2)
-        ], className="sum-row-group-bottom"))
+    # Inventory (Build/Bleed YoY): raw Snowflake for closed months, computed for forecast
+    pos_plan_actual_raw = cons_data.get("pos_plan_actual", [None] * 12) if cons_data else [None] * 12
+    pos_base_raw = cons_data.get("pos_base", [None] * 12) if cons_data else [None] * 12
+    inventory_vals = [None] * 12
+    for i in range(12):
+        pi = price_indices.get(i + 1, 1.0)
+        if gts_plan_actual[i] is not None and pos_plan_actual_raw[i] is not None:
+            bb_plan = gts_plan_actual[i] - (pos_plan_actual_raw[i] * pi)
+        else:
+            bb_plan = gts_plan[i] - factory_pos[i]
+        gb = gts_base[i]
+        pb = pos_base_raw[i]
+        if gb is None:
+            continue
+        bb_base = gb - ((pb or 0.0) * pi)
+        inventory_vals[i] = round(bb_plan - bb_base, 4)
