@@ -1,15 +1,19 @@
+
+
 def load_coc_shipment_inventory(
-    models: str | list[str], plan_year: int, price_factors: dict[int, float]
+    models: str | list[str], plan_year: int
 ) -> list[Optional[float]]:
-    """CoC Inventory = Sum(current cycle shipment inventory BBs) - Sum(prior cycle) * Price."""
+    """CoC Inventory = Sum(current cycle shipment inventory BBs) - Sum(prior cycle)."""
     model_list = _normalize_models(models)
     if not model_list:
         return [None] * 12
     snap_info = get_cycle_snapshot_ids(plan_year)
     _, spr_curr = _build_cycle_filter_clauses(
-        False, snap_info.curr_cs_id, snap_info.prior_cs_id, snap_info.curr_ss_id, snap_info.prior_ss_id)
+        False, snap_info.curr_cs_id, snap_info.prior_cs_id,
+        snap_info.curr_ss_id, snap_info.prior_ss_id)
     _, spr_prior = _build_cycle_filter_clauses(
-        True, snap_info.curr_cs_id, snap_info.prior_cs_id, snap_info.curr_ss_id, snap_info.prior_ss_id)
+        True, snap_info.curr_cs_id, snap_info.prior_cs_id,
+        snap_info.curr_ss_id, snap_info.prior_ss_id)
     year_start = datetime.date(plan_year, 1, 1)
     year_end = datetime.date(plan_year + 1, 1, 1)
 
@@ -48,5 +52,5 @@ def load_coc_shipment_inventory(
         c, p = curr.get(m, 0.0), prior.get(m, 0.0)
         if abs(c) < 1e-9 and abs(p) < 1e-9:
             continue
-        result[m - 1] = round((c - p) * price_factors.get(m, 1.0), 4)
+        result[m - 1] = round(c - p, 4)
     return result
