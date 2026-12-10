@@ -34,3 +34,10 @@
                                             ),
                                             dbc.Badge(
                                                 id="sum-fiscal-badge",
+                                                children=f"Fiscal: {curr_kv.kv_month_abbr} {display_kv_year}",
+                                                color="success",
+                                                className="border",
+                                                style={"fontSize": "11px", "borderRadius": "20px", "padding": "4px 12px", "backgroundColor": _COLOR_TRUST_GREEN},
+                                            ),
+                                        ],
+                                    ),
