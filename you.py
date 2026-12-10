@@ -1,11 +1,29 @@
-    inv_vals = data.get("inventory_vals", [None] * 12)
-    for row in tbody_rows:
-        if hasattr(row, 'children') and isinstance(row.children, list):
-            first_cell = row.children[0]
-            if hasattr(first_cell, 'children') and first_cell.children == "Other":
-                first_cell.rowSpan = (first_cell.rowSpan or 1) + 1
-                break
-    tbody_rows.append(html.Tr([
-        html.Td("Inventory", className="sum-driver-label"),
-        *build_data_cells(inv_vals, data.get("totals_inventory", {}), max_pos, max_neg_mag, is_driver=True, decimals=1)
-    ], className="sum-row-group-bottom"))
+# Year Selector
+html.Div(
+    className="horizon-box",
+    id="pill-sum-year",
+    style={"marginLeft": "12px", "minWidth": "120px"},
+    children=[
+        html.Div(className="box-label", children=[
+            html.I(className="bi bi-calendar3 me-1 text-success"),
+            html.Span("Year"),
+        ]),
+        html.Div(className="d-flex gap-1", children=[
+            html.Button(
+                f"{display_kv_year}", id="btn-sum-year-current",
+                className="btn btn-sm text-white",
+                n_clicks=0,
+                style={"fontSize": "11px", "padding": "2px 12px",
+                       "borderRadius": "4px", "fontWeight": "600",
+                       "backgroundColor": "#019881", "borderColor": "#019881"},
+            ),
+            html.Button(
+                f"{display_next_year}", id="btn-sum-year-next",
+                className="btn btn-sm btn-outline-secondary",
+                n_clicks=0,
+                style={"fontSize": "11px", "padding": "2px 12px",
+                       "borderRadius": "4px", "fontWeight": "500"},
+            ),
+        ]),
+    ],
+),
