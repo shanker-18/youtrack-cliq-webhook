@@ -1,4 +1,4 @@
-def compute_shipment_summary_matrix(
+def compute_gts_summary_matrix(
     models: str | list[str],
     cons_data: Optional[Dict[str, Any]] = None,
     skip_snowflake: bool = False,
