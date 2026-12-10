@@ -1,19 +1,7 @@
-                                    # Year Selector (Right-aligned, nav-bar style)
-                                    html.Div(
-                                        className="nav-segmented-control",
-                                        style={"marginLeft": "auto", "marginRight": "12px"},
-                                        children=[
-                                            html.Button(
-                                                "Current Year",
-                                                id="btn-sum-year-current",
-                                                className="nav-segmented-item active",
-                                                n_clicks=0,
-                                            ),
-                                            html.Button(
-                                                "Next Year",
-                                                id="btn-sum-year-next",
-                                                className="nav-segmented-item",
-                                                n_clicks=0,
-                                            ),
-                                        ],
-                                    ),
+def handle_sum_year_toggle(n_current, n_next):
+    """Toggle between current year and next year plan data."""
+    trig = callback_context.triggered[0]["prop_id"].split(".")[0] if callback_context.triggered else ""
+    is_next = (trig == "btn-sum-year-next")
+    if is_next:
+        return "next", "nav-segmented-item", None, "nav-segmented-item active", None
+    return "current", "nav-segmented-item active", None, "nav-segmented-item", None
