@@ -1,10 +1,36 @@
-    # Base year inventory from shipment tables
-    base_inventory_vals = load_coc_shipment_inventory(models, base_year)
-    base_drivers_with_inv = {**base_year_drivers, "Inventory": base_inventory_vals}
-    base_total_coc, base_has_coc = _sum_monthly_building_blocks(
-        base_drivers_with_inv, [*parent_driver_names, "Inventory"]
-    )
-    gts_base = [
-        round(base_total_coc[i], 9) if base_has_coc[i] else None
-        for i in range(12)
-    ]
+                                    html.Div(
+                                        className="ribbon-badges d-flex align-items-center gap-2",
+                                        children=[
+                                            html.Div(
+                                                className="d-flex gap-1",
+                                                children=[
+                                                    html.Button(
+                                                        "Current Year",
+                                                        id="btn-sum-year-current",
+                                                        className="btn btn-sm text-white",
+                                                        n_clicks=0,
+                                                        style={
+                                                            "fontSize": "11px",
+                                                            "padding": "2px 10px",
+                                                            "borderRadius": "4px",
+                                                            "fontWeight": "600",
+                                                            "backgroundColor": "#019881",
+                                                            "borderColor": "#019881",
+                                                        },
+                                                    ),
+                                                    html.Button(
+                                                        "Next Year",
+                                                        id="btn-sum-year-next",
+                                                        className="btn btn-sm btn-outline-secondary",
+                                                        n_clicks=0,
+                                                        style={
+                                                            "fontSize": "11px",
+                                                            "padding": "2px 10px",
+                                                            "borderRadius": "4px",
+                                                            "fontWeight": "500",
+                                                        },
+                                                    ),
+                                                ],
+                                            ),
+                                            dbc.Badge(
+                                                id="sum-fiscal-badge",
