@@ -1,13 +1,29 @@
-def _load_or_compute_variance_matrix(
-    cache_key: str, mode: str, domain: str, clean_models: list[str],
-    plan_year_override: Optional[int] = None,
-) -> dict:
-    """Return cached Variance matrix or compute and store a fresh copy."""
-    if _is_var_cache_valid(cache_key):
-        return _VAR_CACHE[cache_key]
-    t0 = time.monotonic()
-    matrix_data = (
-        compute_shipment_variance_matrix(clean_models, comparison_mode=mode, plan_year_override=plan_year_override)
-        if domain == "shipment"
-        else compute_consumption_variance_matrix(clean_models, comparison_mode=mode, plan_year_override=plan_year_override)
-    )
+@callback(
+    Output("var-grid-container", "children"),
+    Output("var-status-badge", "children"),
+    Output("ribbon-var-domain-title", "children"),
+    Output("ribbon-var-model-title", "children"),
+    Output("var-cache-store", "data"),
+    Output("var-fiscal-badge", "children"),
+    Input("filter-var-model", "data"),
+    Input("filter-var-domain", "data"),
+    Input("filter-var-squad", "data"),
+    Input("filter-var-mode", "data"),
+    Input("filter-var-year", "data"),
+    State("var-cache-store", "data"),
+    State("session-active-model-store", "data"),
+    State("session-active-ad-group-store", "data"),
+    State("var-header-ad-switcher", "data"),
+    prevent_initial_call=False,
+)
+def handle_var_auto_load_grid(
+    model,
+    domain,
+    squad_name,
+    mode,
+    year_selection,
+    cache_store=None,
+    session_model=None,
+    session_ad=None,
+    current_ad=None,
+):
