@@ -9,3 +9,5 @@
             if month_num >= current_fiscal_month and gts_base[i] is None:
                 gts_base[i] = 0.0
                 base_has_coc[i] = True
+        logger.info("COC FIX: override=%s, fiscal=%s, dec_base=%s, dec_flag=%s",
+                     plan_year_override, current_fiscal_month, gts_base[11], base_has_coc[11])
