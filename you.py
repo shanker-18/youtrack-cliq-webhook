@@ -1,12 +1,1 @@
-    # --- Year override ---
-    plan_year_override = None
-    year_tag = "CURR"
-    if year_selection == "next":
-        env_year = os.getenv("IBP_PLAN_YEAR")
-        try:
-            d_info = KenvueCalendar.get_date_info(date.today())
-            base_plan_year = int(env_year) if (env_year and env_year.isdigit()) else d_info.kv_year
-        except Exception:
-            base_plan_year = int(env_year) if (env_year and env_year.isdigit()) else date.today().year
-        plan_year_override = base_plan_year + 1
-        year_tag = "NEXT"
+    cache_key = f"{mode}:{domain.upper()}:{fiscal_tag}:{year_tag}:{','.join(sorted(clean_models)).upper()}"
