@@ -1,14 +1,20 @@
-    curr_matrix = None
-    if plan_year_override and domain in ("consumption", "shipment", "gts"):
-        if domain == "consumption":
-            curr_matrix = compute_consumption_summary_matrix(clean_models)
-        elif domain == "shipment":
-            curr_matrix = compute_shipment_summary_matrix(clean_models)
-        else:
-            curr_matrix = compute_shipment_summary_matrix(clean_models)
-    elif plan_year_override and domain == "gtscoc":
-        curr_matrix = compute_gtscoc_summary_matrix(clean_models)
-    dispatch = {
-        ...
-        "gtscoc": lambda m: compute_gtscoc_summary_matrix(m, plan_year_override=plan_year_override, current_year_matrix=curr_matrix),
-    }
+    if plan_year_override is not None:
+        try:
+            current_matrix = current_year_matrix or compute_gtscoc_summary_matrix(models)
+            current_plan_coc = current_matrix.get("gts_plan", [None] * 12)
+            try:
+                d_info = KenvueCalendar.get_date_info(datetime.date.today())
+                current_fiscal_month = d_info.kv_month_num
+            except Exception:
+                current_fiscal_month = datetime.date.today().month
+            for i in range(12):
+                month_num = i + 1
+                if current_plan_coc[i] is not None:
+                    if gts_base[i] is None or month_num >= current_fiscal_month:
+                        gts_base[i] = current_plan_coc[i]
+                        base_has_coc[i] = True
+                elif month_num >= current_fiscal_month and gts_base[i] is None:
+                    gts_base[i] = 0.0
+                    base_has_coc[i] = True
+        except Exception:
+            pass
