@@ -1,21 +1,11 @@
-                                    # Year Selector (Right-aligned)
-                                    html.Div(
-                                        className="nav-segmented-control",
-                                        style={"marginLeft": "auto", "marginRight": "12px"},
-                                        children=[
-                                            html.Button(
-                                                "Current Year",
-                                                id="btn-var-year-current",
-                                                className="nav-segmented-item active",
-                                                n_clicks=0,
-                                                style={"border": "none"},
-                                            ),
-                                            html.Button(
-                                                "Next Year",
-                                                id="btn-var-year-next",
-                                                className="nav-segmented-item",
-                                                n_clicks=0,
-                                                style={"border": "none"},
-                                            ),
-                                        ],
-                                    ),
+def compute_consumption_variance_matrix(
+    models: str | List[str], comparison_mode: str = "IBP",
+    plan_year_override: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Computes Consumption Variance Matrix for IBP (Current - Prior) or BP (Current - Annual BP)."""
+    mode = (comparison_mode or "IBP").upper()
+    base_year, plan_year = get_active_years()
+    if plan_year_override is not None:
+        plan_year = plan_year_override
+        base_year = plan_year - 1
+      
