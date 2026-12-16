@@ -1,10 +1,17 @@
-def compute_shipment_variance_matrix(
-    models: str | List[str], comparison_mode: str = "IBP",
-    plan_year_override: Optional[int] = None,
-) -> Dict[str, Any]:
-    """Computes Shipment Variance Matrix for IBP (Current - Prior) or BP (Current - Annual BP)."""
-    mode = (comparison_mode or "IBP").upper()
-    base_year, plan_year = get_active_years()
-    if plan_year_override is not None:
-        plan_year = plan_year_override
-        base_year = plan_year - 1
+@callback(
+    Output("filter-var-year", "data"),
+    Output("btn-var-year-current", "className"),
+    Output("btn-var-year-current", "style"),
+    Output("btn-var-year-next", "className"),
+    Output("btn-var-year-next", "style"),
+    Input("btn-var-year-current", "n_clicks"),
+    Input("btn-var-year-next", "n_clicks"),
+    prevent_initial_call=True,
+)
+def handle_var_year_toggle(n_current, n_next):
+    """Toggle between current year and next year variance data."""
+    trig = callback_context.triggered[0]["prop_id"].split(".")[0] if callback_context.triggered else ""
+    is_next = (trig == "btn-var-year-next")
+    if is_next:
+        return "next", "nav-segmented-item", {"border": "none"}, "nav-segmented-item active", {"border": "none"}
+    return "current", "nav-segmented-item active", {"border": "none"}, "nav-segmented-item", {"border": "none"}
