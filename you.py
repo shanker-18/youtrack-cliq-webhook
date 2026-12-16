@@ -1,1 +1,1 @@
-    cache_key = f"{mode}:{domain.upper()}:{fiscal_tag}:{year_tag}:{','.join(sorted(clean_models)).upper()}"
+        matrix_data = _load_or_compute_variance_matrix(cache_key, mode, domain, clean_models, plan_year_override=plan_year_override)
