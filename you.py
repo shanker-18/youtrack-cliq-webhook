@@ -1,1 +1,2 @@
-        matrix_data = _load_or_compute_variance_matrix(cache_key, mode, domain, clean_models, plan_year_override=plan_year_override)
+    if plan_year_override is not None:
+        fiscal_badge = f"Fiscal: Plan Year {plan_year_override}"
