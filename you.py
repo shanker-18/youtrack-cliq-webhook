@@ -1,29 +1,12 @@
-@callback(
-    Output("var-grid-container", "children"),
-    Output("var-status-badge", "children"),
-    Output("ribbon-var-domain-title", "children"),
-    Output("ribbon-var-model-title", "children"),
-    Output("var-cache-store", "data"),
-    Output("var-fiscal-badge", "children"),
-    Input("filter-var-model", "data"),
-    Input("filter-var-domain", "data"),
-    Input("filter-var-squad", "data"),
-    Input("filter-var-mode", "data"),
-    Input("filter-var-year", "data"),
-    State("var-cache-store", "data"),
-    State("session-active-model-store", "data"),
-    State("session-active-ad-group-store", "data"),
-    State("var-header-ad-switcher", "data"),
-    prevent_initial_call=False,
-)
-def handle_var_auto_load_grid(
-    model,
-    domain,
-    squad_name,
-    mode,
-    year_selection,
-    cache_store=None,
-    session_model=None,
-    session_ad=None,
-    current_ad=None,
-):
+    # --- Year override ---
+    plan_year_override = None
+    year_tag = "CURR"
+    if year_selection == "next":
+        env_year = os.getenv("IBP_PLAN_YEAR")
+        try:
+            d_info = KenvueCalendar.get_date_info(date.today())
+            base_plan_year = int(env_year) if (env_year and env_year.isdigit()) else d_info.kv_year
+        except Exception:
+            base_plan_year = int(env_year) if (env_year and env_year.isdigit()) else date.today().year
+        plan_year_override = base_plan_year + 1
+        year_tag = "NEXT"
