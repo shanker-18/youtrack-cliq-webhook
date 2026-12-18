@@ -1,10 +1,24 @@
-    active_cycle_month = _resolve_active_cycle_month(c_mo, s_mo)
-    logger.info("SNAP_IDS year=%s: bp_cs=%s bp_ss=%s curr_ss=%s prior_ss=%s",
-                year, bp_cs_id, bp_ss_id, curr_ss_id, prior_ss_id)
-    info = CycleSnapshotInfo(
-        curr_cs_id, prior_cs_id, curr_ss_id, prior_ss_id, bp_cs_id, bp_ss_id, active_cycle_month
-    )
-    if not is_mocked:
-        with _VAR_SNAP_LOCK:
-            _VAR_SNAP_CACHE[year] = (time.monotonic(), info)
-    return info
+                                            ),
+                                        ],
+                                    ),
+                                    # Year Selector (Right-aligned)
+                                    html.Div(
+                                        className="nav-segmented-control",
+                                        style={"marginLeft": "auto", "marginRight": "12px"},
+                                        children=[
+                                            html.Button(
+                                                "Current Year",
+                                                id="btn-var-year-current",
+                                                className="nav-segmented-item active",
+                                                n_clicks=0,
+                                                style={"border": "none"},
+                                            ),
+                                            html.Button(
+                                                "Next Year",
+                                                id="btn-var-year-next",
+                                                className="nav-segmented-item",
+                                                n_clicks=0,
+                                                style={"border": "none"},
+                                            ),
+                                        ],
+                                    ),
