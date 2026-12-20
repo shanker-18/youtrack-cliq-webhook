@@ -1,1 +1,1 @@
-git checkout -b feature/variance-year-selector
+git add pages/variance.py components/variance_grid.py services/variance_calculations.py callbacks/variance_callbacks.py tests/test_variance_dashboard.py tests/test_async_dashboard_and_sync.py tests/test_variance_year_selector.py
