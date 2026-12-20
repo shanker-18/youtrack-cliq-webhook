@@ -1,25 +1,15 @@
-def _render_year_selector_control(current_year: int, next_year: int) -> html.Div:
-    """Render the Current Year / Next Year segmented control for the horizon bar."""
-    return html.Div(
-        className="d-flex align-items-center gap-1",
-        style={"marginLeft": "auto"},
-        children=[
-            html.Nav(
-                className="nav-segmented-control",
-                children=[
-                    html.Button(
-                        f"Current Year ({current_year})",
-                        id="btn-var-year-current",
-                        className="nav-segmented-item active",
-                        n_clicks=0,
-                    ),
-                    html.Button(
-                        f"Next Year ({next_year})",
-                        id="btn-var-year-next",
-                        className="nav-segmented-item",
-                        n_clicks=0,
-                    ),
-                ],
-            ),
-        ],
-    )
+# --- 1b. Year Selector Toggle (Current Year / Next Year) -------------------
+@callback(
+    Output("filter-var-year", "data"),
+    Output("btn-var-year-current", "className"),
+    Output("btn-var-year-next", "className"),
+    Input("btn-var-year-current", "n_clicks"),
+    Input("btn-var-year-next", "n_clicks"),
+    State("filter-var-year", "data"),
+    prevent_initial_call=True,
+)
+def handle_var_year_toggle(n_curr, n_next, current_selection):
+    trig = callback_context.triggered_id
+    if trig == "btn-var-year-next":
+        return "next", "nav-segmented-item", "nav-segmented-item active"
+    return "current", "nav-segmented-item active", "nav-segmented-item"
