@@ -1,15 +1,13 @@
-# --- 1b. Year Selector Toggle (Current Year / Next Year) -------------------
-@callback(
-    Output("filter-var-year", "data"),
-    Output("btn-var-year-current", "className"),
-    Output("btn-var-year-next", "className"),
-    Input("btn-var-year-current", "n_clicks"),
-    Input("btn-var-year-next", "n_clicks"),
-    State("filter-var-year", "data"),
-    prevent_initial_call=True,
-)
-def handle_var_year_toggle(n_curr, n_next, current_selection):
-    trig = callback_context.triggered_id
-    if trig == "btn-var-year-next":
-        return "next", "nav-segmented-item", "nav-segmented-item active"
-    return "current", "nav-segmented-item active", "nav-segmented-item"
+    # --- Year Selector override ---
+    plan_year_override = None
+    year_tag = "current"
+    if year_selection == "next":
+        env_year = os.getenv("IBP_PLAN_YEAR")
+        try:
+            d_info = KenvueCalendar.get_date_info(date.today())
+            base_plan_year = int(env_year) if (env_year and env_year.isdigit()) else d_info.kv_year
+        except Exception:
+            base_plan_year = date.today().year
+        plan_year_override = base_plan_year + 1
+        year_tag = "next"
+        fiscal_badge = f"Plan Year {plan_year_override}"
