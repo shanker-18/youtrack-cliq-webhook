@@ -1,27 +1,9 @@
-def _render_year_selector_control(current_year: int, next_year: int) -> html.Div:
-    """Render the Current Year / Next Year segmented control for the horizon bar."""
-    return html.Div(
-        className="d-flex align-items-center gap-1",
-        style={"marginLeft": "auto"},
-        children=[
-            html.Nav(
-                className="nav-segmented-control",
-                children=[
-                    html.Button(
-                        f"Current Year ({current_year})",
-                        id="btn-var-year-current",
-                        className="nav-segmented-item active",
-                        n_clicks=0,
-                        style={"border": "none"},
-                    ),
-                    html.Button(
-                        f"Next Year ({next_year})",
-                        id="btn-var-year-next",
-                        className="nav-segmented-item",
-                        n_clicks=0,
-                        style={"border": "none"},
-                    ),
-                ],
-            ),
-        ],
-    )
+def fetch_monthly_gts_actuals(
+    rules, base_year, plan_year=None
+):
+    # ... existing code ...
+    if not rows:
+        return [None] * 12, [None] * 12
+    gts_base, gts_plan_actual = _aggregate_snowflake_gts_months(rows, base_year, plan_year)
+    logger.info("GTS_DEBUG: plan_year=%s, raw_rows=%d, plan_actual=%s", plan_year, len(rows), gts_plan_actual)
+    return gts_base, gts_plan_actual
