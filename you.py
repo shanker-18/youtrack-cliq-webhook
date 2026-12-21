@@ -1,5 +1,5 @@
-SELECT mm.model_name, mhm.hierarchy_key
-FROM public.master_models mm
-JOIN public.model_hierarchy_mapping mhm ON mm.model_id = mhm.model_id
-WHERE mm.model_name = 'Aveeno Body Wash'
-LIMIT 10;
+SELECT table_name 
+FROM information_schema.tables 
+WHERE table_schema = 'public' 
+  AND table_name LIKE '%model%hierarchy%'
+ORDER BY table_name;
