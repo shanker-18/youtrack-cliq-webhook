@@ -12,7 +12,6 @@ WHERE YEAR IN (2025, 2026)
   AND UPPER(TRIM(COALESCE(C3_NEED_STATE, ''))) = 'BODY CARE'
   AND UPPER(TRIM(COALESCE(B1_BRAND, ''))) = 'AVEENO'
   AND (
-      -- C4: Body Cleansing | C5: Adult Body Cleansing (Rows 1–14)
       (
           UPPER(TRIM(COALESCE(C4_CATEGORY, ''))) = 'BODY CLEANSING'
           AND UPPER(TRIM(COALESCE(C5_SUBCATEGORY, ''))) = 'ADULT BODY CLEANSING'
@@ -28,7 +27,6 @@ WHERE YEAR IN (2025, 2026)
               OR UPPER(TRIM(COALESCE(B2_SUBBRAND, ''))) LIKE 'ECZEMA THERAPY / DERME%'
           )
       )
-      -- C4: Body Cleansing | C5: Body Cleansing- All Other (Rows 15–17)
       OR (
           UPPER(TRIM(COALESCE(C4_CATEGORY, ''))) = 'BODY CLEANSING'
           AND UPPER(TRIM(COALESCE(C5_SUBCATEGORY, ''))) LIKE 'BODY CLEANSING- ALL OTH%'
@@ -37,7 +35,6 @@ WHERE YEAR IN (2025, 2026)
               'AVEENO SHAVE'
           )
       )
-      -- C4: Soaps | C5: Adult Bar Soaps (Rows 18–20)
       OR (
           UPPER(TRIM(COALESCE(C4_CATEGORY, ''))) = 'SOAPS'
           AND UPPER(TRIM(COALESCE(C5_SUBCATEGORY, ''))) = 'ADULT BAR SOAPS'
