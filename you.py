@@ -1,15 +1,51 @@
-SELECT 
-    kv_month_num,
-    SUM(gts_amt) AS gts_amt,
-    SUM(gts_qty) AS gts_qty
-FROM snowflake_mirror.sf_gts_monthly_actuals gts
-WHERE kv_year = 2026
-  AND hierarchy_key IN (
-      SELECT shm.hierarchy_key
-      FROM public.shipment_hierarchy_mapping shm
-      JOIN public.master_models mm ON shm.model_id = mm.model_id
-      WHERE mm.model_name = 'Aveeno Body Wash'
-        AND shm.is_active = TRUE
+SELECT
+    YEAR,
+    MONTHNUMBER,
+    SUM(GTS_AMT) AS GTS_DOLLARS,
+    ROUND(SUM(GTS_AMT) / 1000000.0, 2) AS GTS_MILLIONS,
+    SUM(GTS_QTY) * -1 AS GTS_UNITS,
+    ROUND((SUM(GTS_QTY) * -1) / 1000000.0, 2) AS GTS_UNITS_MILLIONS
+FROM PROD_CVD_DISC.NAIBP_ACCESS.VW_FACT_F360_SHIPMENTS
+WHERE YEAR IN (2025, 2026)
+  AND UPPER(TRIM(COALESCE(C1_BUSINESS_SEGMENT, ''))) = 'SKIN HEALTH & BEAUTY'
+  AND UPPER(TRIM(COALESCE(C2_BUSINESS_SUBSEGMENT, ''))) = 'FACE AND BODY CARE'
+  AND UPPER(TRIM(COALESCE(C3_NEED_STATE, ''))) = 'BODY CARE'
+  AND UPPER(TRIM(COALESCE(B1_BRAND, ''))) = 'AVEENO'
+  AND (
+      -- C4: Body Cleansing | C5: Adult Body Cleansing (Rows 1–14)
+      (
+          UPPER(TRIM(COALESCE(C4_CATEGORY, ''))) = 'BODY CLEANSING'
+          AND UPPER(TRIM(COALESCE(C5_SUBCATEGORY, ''))) = 'ADULT BODY CLEANSING'
+          AND (
+              UPPER(TRIM(COALESCE(B2_SUBBRAND, ''))) IN (
+                  'AVEENO - ALL OTHER',
+                  'CLEAR COMPLEXION',
+                  'DAILY MOISTURIZING',
+                  'POSITIVELY RADIANT',
+                  'SKIN RELIEF',
+                  'STRESS RELIEF'
+              )
+              OR UPPER(TRIM(COALESCE(B2_SUBBRAND, ''))) LIKE 'ECZEMA THERAPY / DERME%'
+          )
+      )
+      -- C4: Body Cleansing | C5: Body Cleansing- All Other (Rows 15–17)
+      OR (
+          UPPER(TRIM(COALESCE(C4_CATEGORY, ''))) = 'BODY CLEANSING'
+          AND UPPER(TRIM(COALESCE(C5_SUBCATEGORY, ''))) LIKE 'BODY CLEANSING- ALL OTH%'
+          AND UPPER(TRIM(COALESCE(B2_SUBBRAND, ''))) IN (
+              'AVEENO - ALL OTHER',
+              'AVEENO SHAVE'
+          )
+      )
+      -- C4: Soaps | C5: Adult Bar Soaps (Rows 18–20)
+      OR (
+          UPPER(TRIM(COALESCE(C4_CATEGORY, ''))) = 'SOAPS'
+          AND UPPER(TRIM(COALESCE(C5_SUBCATEGORY, ''))) = 'ADULT BAR SOAPS'
+          AND UPPER(TRIM(COALESCE(B2_SUBBRAND, ''))) IN (
+              'AVEENO - ALL OTHER',
+              'DAILY MOISTURIZING'
+          )
+      )
   )
-GROUP BY kv_month_num
-ORDER BY kv_month_num;
+GROUP BY YEAR, MONTHNUMBER
+ORDER BY YEAR, MONTHNUMBER;
