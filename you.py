@@ -1,4 +1,4 @@
-SELECT DISTINCT b2_subbrand, c5_subcategory
+SELECT DISTINCT hierarchy_key
 FROM snowflake_mirror.sf_gts_monthly_actuals
 WHERE UPPER(b1_brand) = 'AVEENO'
-  AND UPPER(c5_subcategory) LIKE '%BODY%';
+LIMIT 20;
