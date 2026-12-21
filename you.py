@@ -1,7 +1,5 @@
-SELECT DISTINCT b2_subbrand, c5_subcategory
-FROM snowflake_mirror.sf_gts_monthly_actuals
-WHERE UPPER(b1_brand) = 'AVEENO'
-  AND (UPPER(b2_subbrand) LIKE '%BODY%WASH%'
-       OR UPPER(c5_subcategory) LIKE '%BODY%WASH%'
-       OR UPPER(c5_subcategory) LIKE '%CLEANSER%'
-       OR UPPER(c5_subcategory) LIKE '%WASH%');
+SELECT mm.model_name, mhm.hierarchy_key
+FROM public.master_models mm
+JOIN public.model_hierarchy_mapping mhm ON mm.model_id = mhm.model_id
+WHERE mm.model_name = 'Aveeno Body Wash'
+LIMIT 10;
