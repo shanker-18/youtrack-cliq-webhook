@@ -1,4 +1,5 @@
-SELECT model_name 
-FROM public.master_models 
-WHERE UPPER(model_name) LIKE '%AVEENO%BODY%WASH%' 
-  AND is_active = TRUE;
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'snowflake_mirror'
+  AND table_name = 'sf_gts_monthly_actuals'
+ORDER BY ordinal_position;
