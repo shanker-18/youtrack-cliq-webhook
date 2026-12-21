@@ -1,5 +1,4 @@
-SELECT table_name 
-FROM information_schema.tables 
-WHERE table_schema = 'public' 
-  AND table_name LIKE '%model%hierarchy%'
-ORDER BY table_name;
+SELECT DISTINCT b2_subbrand, c5_subcategory
+FROM snowflake_mirror.sf_gts_monthly_actuals
+WHERE UPPER(b1_brand) = 'AVEENO'
+  AND UPPER(c5_subcategory) LIKE '%BODY%';
