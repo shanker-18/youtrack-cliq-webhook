@@ -1,4 +1,5 @@
-SELECT DISTINCT hierarchy_key
-FROM snowflake_mirror.sf_gts_monthly_actuals
-WHERE UPPER(b1_brand) = 'AVEENO'
+SELECT mm.model_name, mhf.*
+FROM public.model_hierarchy_filters mhf
+JOIN public.master_models mm ON mhf.model_id = mm.model_id
+WHERE mm.model_name = 'Aveeno Body Wash'
 LIMIT 20;
