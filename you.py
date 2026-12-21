@@ -1,15 +1,15 @@
-SELECT
-    mm.model_name,
-    g.code AS c1_business_segment,
-    shm.business_subsegment AS c2_business_subsegment,
-    shm.need_state AS c3_need_state,
-    shm.category AS c4_category,
-    shm.subcategory AS c5_subcategory,
-    shm.brand_name AS b1_brand,
-    shm.sub_brand_name AS b2_subbrand
-FROM public.shipment_hierarchy_mapping shm
-INNER JOIN public.master_models mm ON shm.model_id = mm.model_id
-INNER JOIN public.gbus g ON shm.gbu_id = g.gbu_id
-WHERE mm.model_name ILIKE '%AVEENO%BODY%WASH%'
-  AND shm.is_active = TRUE
-ORDER BY shm.need_state, shm.category, shm.subcategory, shm.brand_name, shm.sub_brand_name;
+SELECT 
+    kv_month_num,
+    SUM(gts_amt) AS gts_amt,
+    SUM(gts_qty) AS gts_qty
+FROM snowflake_mirror.sf_gts_monthly_actuals gts
+WHERE kv_year = 2026
+  AND hierarchy_key IN (
+      SELECT shm.hierarchy_key
+      FROM public.shipment_hierarchy_mapping shm
+      JOIN public.master_models mm ON shm.model_id = mm.model_id
+      WHERE mm.model_name = 'Aveeno Body Wash'
+        AND shm.is_active = TRUE
+  )
+GROUP BY kv_month_num
+ORDER BY kv_month_num;
