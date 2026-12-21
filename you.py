@@ -1,21 +1,5 @@
-clientside_callback(
-    """
-    function(yearData) {
-        var btnCurr = document.getElementById("btn-val-year-current");
-        var btnNext = document.getElementById("btn-val-year-next");
-        if (btnCurr && btnNext) {
-            if (yearData === "next") {
-                btnCurr.classList.remove("active");
-                btnNext.classList.add("active");
-            } else {
-                btnCurr.classList.add("active");
-                btnNext.classList.remove("active");
-            }
-        }
-        return window.dash_clientside.no_update;
-    }
-    """,
-    Output("filter-val-year", "data", allow_duplicate=True),
-    Input("filter-val-year", "data"),
-    prevent_initial_call=True,
-)
+    if plan_year_override is None and latest_year == curr_kv_yr_str:
+        curr_kv_m = KenvueCalendar.get_date_info(date.today()).kv_month_num
+        curr_month_val = data_by_year[latest_year]["gts_val"][curr_kv_m - 1]
+        if curr_month_val is None:
+            latest_comp_m_nbr = min(latest_comp_m_nbr, max(0, curr_kv_m - 1))
