@@ -14,7 +14,7 @@
                 data_by_year[yr_k]["pos_u"][m_i] = None
                 data_by_year[yr_k]["factory_pos"][m_i] = None
 
-    # For Next Year view, project the base year (current fiscal year) incomplete months first
+    # For Next Year view, project the base year (current fiscal year) first
     if plan_year_override is not None:
         real_curr_kv_yr_str = str(real_curr_kv_year)
         if real_curr_kv_yr_str in data_by_year and real_curr_kv_yr_str in all_years:
@@ -27,3 +27,5 @@
             _apply_factory_pos_all_years(data_by_year, [real_curr_kv_yr_str], model_name)
 
     _project_consumption_future_months(
+        data_by_year, latest_year, prev_year, latest_year_int, comp_status["latest_complete_m_nbr"], model_name, comp_status
+    )
