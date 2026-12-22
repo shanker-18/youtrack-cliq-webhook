@@ -1,1 +1,1 @@
-git log --oneline -5
+git diff origin/development -- services/summary_calculations.py
