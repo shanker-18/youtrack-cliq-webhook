@@ -1,8 +1,8 @@
-    curr_kv = KenvueCalendar.get_date_info(date.today())
-    plan_year = curr_kv.kv_year
-    if year_selection == "next":
-        plan_year_override = plan_year + 1
-        year_tag = "next"
-    else:
-        plan_year_override = None
-        year_tag = "current"
+    if plan_year_override:
+        plan_yr_str = str(plan_year_override)
+        if plan_yr_str not in data_by_year:
+            data_by_year[plan_yr_str] = {
+                "pos_val": [None] * 12,
+                "factory_pos": [None] * 12,
+                "pos_u": [None] * 12,
+            }
