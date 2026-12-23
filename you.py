@@ -1,4 +1,3 @@
-SELECT cycle_id, planning_year_start, snapshot_type, cycle_month, is_active
-FROM planning_cycles
-ORDER BY cycle_id DESC
-LIMIT 10;
+SELECT snapshot_id, cycle_id, status FROM consumption_snapshots WHERE cycle_id = 1;
+sql
+SELECT snapshot_id, cycle_id, status FROM shipment_snapshots WHERE cycle_id = 1;
