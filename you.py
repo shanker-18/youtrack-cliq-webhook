@@ -1,22 +1,15 @@
--- 1. Check if any BP exists in QA
-SELECT cycle_id, planning_year_start, snapshot_type, cycle_month
-FROM planning_cycles WHERE snapshot_type = 'BP'
-ORDER BY planning_year_start DESC;
-
--- 2. Check September 2026 CURRENT (source for BP 2027)
-SELECT cycle_id, planning_year_start, snapshot_type, cycle_month
-FROM planning_cycles 
-WHERE planning_year_start = 2026 AND snapshot_type = 'CURRENT' AND cycle_month = 9;
-
--- 3. If September exists, get its snapshot IDs
+-- Check BP 2027 snapshots
 SELECT 'CONSUMPTION' AS domain, snapshot_id, status 
-FROM consumption_snapshots WHERE cycle_id = (
-    SELECT cycle_id FROM planning_cycles 
-    WHERE planning_year_start = 2026 AND snapshot_type = 'CURRENT' AND cycle_month = 9
-)
+FROM consumption_snapshots WHERE cycle_id = 12
 UNION ALL
 SELECT 'SHIPMENT' AS domain, snapshot_id, status 
-FROM shipment_snapshots WHERE cycle_id = (
-    SELECT cycle_id FROM planning_cycles 
-    WHERE planning_year_start = 2026 AND snapshot_type = 'CURRENT' AND cycle_month = 9
-);
+FROM shipment_snapshots WHERE cycle_id = 12;
+
+-- Check if BP 2027 has any planning data
+SELECT 'CONSUMPTION' AS domain, COUNT(*) AS row_count
+FROM consumption_planning_rows 
+WHERE snapshot_id IN (SELECT snapshot_id FROM consumption_snapshots WHERE cycle_id = 12)
+UNION ALL
+SELECT 'SHIPMENT' AS domain, COUNT(*) AS row_count
+FROM shipment_planning_rows 
+WHERE snapshot_id IN (SELECT snapshot_id FROM shipment_snapshots WHERE cycle_id = 12);
