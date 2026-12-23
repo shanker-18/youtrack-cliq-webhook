@@ -1,3 +1,3 @@
-    _today_info = map_date_to_kv_calendar(date.today().isoformat())
-    kv_mo_id = _today_info["kv_mo_id"]
-    cache_key = f"{kv_mo_id}:CONSUMPTION:current:TEST MODEL"
+-- First check what exists
+SELECT * FROM public.planning_cycles 
+ORDER BY planning_year_start DESC;
