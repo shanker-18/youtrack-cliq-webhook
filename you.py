@@ -1,1 +1,1 @@
-SELECT * FROM planning_cycles WHERE snapshot_type = 'BP' ORDER BY planning_year_start;
+SELECT * FROM consumption_snapshots WHERE cycle_id = 12;
