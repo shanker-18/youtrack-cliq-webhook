@@ -1,6 +1,7 @@
-SELECT mm.model_name, mpi.month_num, mpi.price_index
-FROM public.model_price_index mpi
-JOIN public.master_models mm ON mpi.model_id = mm.model_id
-WHERE mpi.is_active = TRUE
-  AND UPPER(TRIM(mm.model_name)) LIKE '%CHILDREN%TYLENOL%'
-ORDER BY mpi.month_num;
+    rounded_m = [
+        r for r in (round_half_up(v / 1_000_000.0, 1) for v in arr_slice if v is not None)
+        if r is not None
+    ]
+    if not rounded_m:
+        return None
+    return (round_half_up(sum(rounded_m), 1) or 0.0) * 1_000_000.0
