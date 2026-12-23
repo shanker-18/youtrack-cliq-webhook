@@ -1,10 +1,13 @@
-    def _sum_range(st: int, en: int) -> Optional[float]:
-        if st >= en:
-            return None
-        raw_vals = [v for v in monthly_vals[st:en] if v is not None and not (isinstance(v, float) and (math.isnan(v) or math.isinf(v)))]
-        if not raw_vals:
-            return None
-        raw_sum = sum(raw_vals)
-        if not is_coc and math.isclose(raw_sum, 0.0, abs_tol=1e-9):
-            return None
-        return raw_sum
+
+    # Plan year shell for Next Year view
+    if plan_year_override is not None:
+        plan_yr_str = str(plan_year_override)
+        if plan_yr_str not in data_by_year:
+            data_by_year[plan_yr_str] = {
+                "pos_val": [None] * 12,
+                "factory_pos": [None] * 12,
+                "pos_u": [None] * 12,
+            }
+
+    max_year = plan_year_override if plan_year_override else curr_kv_year
+    min_year = max(2022, max_year - 4)
