@@ -1,15 +1,14 @@
--- Check BP 2027 snapshots
-SELECT 'CONSUMPTION' AS domain, snapshot_id, status 
-FROM consumption_snapshots WHERE cycle_id = 12
-UNION ALL
-SELECT 'SHIPMENT' AS domain, snapshot_id, status 
-FROM shipment_snapshots WHERE cycle_id = 12;
-
--- Check if BP 2027 has any planning data
-SELECT 'CONSUMPTION' AS domain, COUNT(*) AS row_count
-FROM consumption_planning_rows 
-WHERE snapshot_id IN (SELECT snapshot_id FROM consumption_snapshots WHERE cycle_id = 12)
-UNION ALL
-SELECT 'SHIPMENT' AS domain, COUNT(*) AS row_count
-FROM shipment_planning_rows 
-WHERE snapshot_id IN (SELECT snapshot_id FROM shipment_snapshots WHERE cycle_id = 12);
+SELECT 
+    pc.cycle_id,
+    pc.planning_year_start,
+    pc.snapshot_type,
+    pc.cycle_month,
+    cs.snapshot_id AS cons_snapshot,
+    cs.status AS cons_status,
+    ss.snapshot_id AS ship_snapshot,
+    ss.status AS ship_status
+FROM planning_cycles pc
+LEFT JOIN consumption_snapshots cs ON pc.cycle_id = cs.cycle_id
+LEFT JOIN shipment_snapshots ss ON pc.cycle_id = ss.cycle_id
+WHERE pc.snapshot_type = 'BP'
+ORDER BY pc.planning_year_start;
